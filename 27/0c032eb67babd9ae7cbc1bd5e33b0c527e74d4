@@ -1,0 +1,27 @@
+packages/playground/src/playground/openai_client.py
+  s_7b6389185c269b::t_27ed5353293522 4,14-42,102
+packages/playground/src/playground/tests/test_model_client.py
+  s_7b6389185c269b::t_8c3da3dabbafd9 73-93
+packages/playground/src/playground/tests/test_openai_client.py
+  s_7b6389185c269b::t_8d16e715318ac1 2-6,53-78
+packages/playground/src/playground/user_sim/tool_client.py
+  s_7b6389185c269b::t_6283b8e4a6a7d3 12-15,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.5",
+  "base_commit_sha": "270c032eb67babd9ae7cbc1bd5e33b0c527e74d4",
+  "prompts": {},
+  "sessions": {
+    "s_7b6389185c269b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a017e8-3fa0-7c21-b84e-3e6ce3677f9b",
+        "model": "unknown"
+      },
+      "human_author": "Burni3 <120373264+Burni3@users.noreply.github.com>"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
