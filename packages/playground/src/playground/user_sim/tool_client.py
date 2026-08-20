@@ -9,7 +9,10 @@ import urllib.request
 from typing import Any, Dict, List, Optional, Protocol, Sequence
 
 from playground.chatbot_capabilities import ChatbotCapability
-from playground.openai_client import openai_model_supports_custom_temperature
+from playground.openai_client import (
+    openai_client_kwargs,
+    openai_model_supports_custom_temperature,
+)
 from playground.user_sim.tools import (
     ToolCall,
     anthropic_tool_definitions,
@@ -57,12 +60,7 @@ class OpenAIToolStepClient:
         if client is None:
             from openai import OpenAI
 
-            client_kwargs: Dict[str, Any] = {}
-            if api_key is not None:
-                client_kwargs["api_key"] = api_key
-            if base_url is not None:
-                client_kwargs["base_url"] = base_url
-            client = OpenAI(**client_kwargs)
+            client = OpenAI(**openai_client_kwargs(api_key=api_key, base_url=base_url))
         self._client = client
 
     def complete_with_tools(self, messages: List[Dict[str, Any]]) -> List[ToolCall]:

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from typing import Any, Dict, Optional, Protocol
 
@@ -8,6 +9,35 @@ from playground.llm_usage import JsonCompletion, usage_from_openai_completion
 
 _FENCE = re.compile(r"```(?:json)?\s*(?P<body>\{.*\})\s*```", re.DOTALL)
 DEFAULT_REQUEST_TIMEOUT_SECONDS = 180.0
+
+
+def openai_client_kwargs(
+    *,
+    api_key: Optional[str] = None,
+    base_url: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Build OpenAI SDK kwargs with consistent compatible-endpoint aliases.
+
+    ``OPENAI_BASE_URL`` is the SDK-native spelling, while existing MatrAIx
+    entry points also accept ``OPENAI_API_BASE`` and ``LLM_BASE_URL``. Resolve
+    them here so clients cannot silently fall back to the official endpoint.
+    An explicitly supplied URL always takes precedence over environment values.
+    """
+    client_kwargs: Dict[str, Any] = {}
+    if api_key is not None:
+        client_kwargs["api_key"] = api_key
+
+    resolved_base_url = base_url
+    if resolved_base_url is None:
+        resolved_base_url = (
+            os.environ.get("OPENAI_BASE_URL")
+            or os.environ.get("OPENAI_API_BASE")
+            or os.environ.get("LLM_BASE_URL")
+        )
+    resolved_base_url = str(resolved_base_url or "").strip()
+    if resolved_base_url:
+        client_kwargs["base_url"] = resolved_base_url
+    return client_kwargs
 
 
 def coerce_json(text: str) -> Dict[str, Any]:
@@ -69,12 +99,7 @@ class OpenAIChatClient:
         if client is None:
             from openai import OpenAI  # lazy: tests inject a fake
 
-            client_kwargs: Dict[str, Any] = {}
-            if api_key is not None:
-                client_kwargs["api_key"] = api_key
-            if base_url is not None:
-                client_kwargs["base_url"] = base_url
-            client = OpenAI(**client_kwargs)
+            client = OpenAI(**openai_client_kwargs(api_key=api_key, base_url=base_url))
         self._client = client
 
     def complete_json(self, system: str, user: str) -> Dict[str, Any]:

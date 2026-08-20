@@ -70,6 +70,27 @@ def test_build_tool_step_client_routes_dashscope(monkeypatch):
     ]
 
 
+def test_openai_clients_honor_legacy_base_url_alias(monkeypatch):
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+    monkeypatch.setenv("OPENAI_API_BASE", "https://compatible.example/v1")
+    monkeypatch.delenv("LLM_BASE_URL", raising=False)
+    created: list[dict[str, str]] = []
+
+    def fake_openai(**kwargs):
+        created.append(kwargs)
+        return _FakeOpenAI(**kwargs)
+
+    monkeypatch.setattr("openai.OpenAI", fake_openai)
+
+    build_json_client("openai/gpt-5")
+    build_tool_step_client("openai/gpt-5")
+
+    assert created == [
+        {"base_url": "https://compatible.example/v1"},
+        {"base_url": "https://compatible.example/v1"},
+    ]
+
+
 def test_build_json_client_requires_dashscope_key(monkeypatch):
     monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="DASHSCOPE_API_KEY"):

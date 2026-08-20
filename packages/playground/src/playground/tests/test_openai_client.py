@@ -1,5 +1,9 @@
 import pytest
-from playground.openai_client import OpenAIChatClient, coerce_json
+from playground.openai_client import (
+    OpenAIChatClient,
+    coerce_json,
+    openai_client_kwargs,
+)
 
 
 class _FakeMessage:
@@ -44,6 +48,32 @@ class _FakeChat:
 class _FakeOpenAI:
     def __init__(self, content):
         self.chat = _FakeChat(content)
+
+
+@pytest.mark.parametrize(
+    "env_name",
+    ["OPENAI_BASE_URL", "OPENAI_API_BASE", "LLM_BASE_URL"],
+)
+def test_openai_client_kwargs_resolves_base_url_aliases(monkeypatch, env_name):
+    for name in ("OPENAI_BASE_URL", "OPENAI_API_BASE", "LLM_BASE_URL"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv(env_name, "https://compatible.example/v1")
+
+    assert openai_client_kwargs() == {
+        "base_url": "https://compatible.example/v1"
+    }
+
+
+def test_openai_client_kwargs_explicit_base_url_wins(monkeypatch):
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://environment.example/v1")
+
+    assert openai_client_kwargs(
+        api_key="test-key",
+        base_url="https://explicit.example/v1",
+    ) == {
+        "api_key": "test-key",
+        "base_url": "https://explicit.example/v1",
+    }
 
 
 def test_coerce_json_plain_and_fenced():
