@@ -1,0 +1,23 @@
+application/playground/backend/tests/test_harbor_chat_mcp_session.py
+  s_7b6389185c269b::t_f0d8e461a8a547 16,22-29
+packages/playground/src/playground/harbor/chat_mcp_session.py
+  s_7b6389185c269b::t_3173a8ba0901dd 30,35,46-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.5",
+  "base_commit_sha": "a35872670f10a89ba489547d5655f470c298ec01",
+  "prompts": {},
+  "sessions": {
+    "s_7b6389185c269b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a017e8-3fa0-7c21-b84e-3e6ce3677f9b",
+        "model": "unknown"
+      },
+      "human_author": "Burni3 <120373264+Burni3@users.noreply.github.com>"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
