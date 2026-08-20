@@ -1,0 +1,27 @@
+application/playground/backend/tests/test_harbor_chat_eval.py
+  s_7b6389185c269b::t_b3dd99d2c06afc 14,148-174
+environment/task-environments/application/chatbot-api-sidecar_acme-support-api/support-api/server.py
+  s_7b6389185c269b::t_b79c9498382973 114-119
+environment/task-environments/application/chatbot-api-sidecar_acme-support-api/support-api/test_server.py
+  s_7b6389185c269b::t_97c8857aae707d 1-49
+packages/playground/src/playground/harbor/chat_eval.py
+  s_7b6389185c269b::t_b6c3b514bcad40 177-181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.5",
+  "base_commit_sha": "a4aab6f592911ee34930d3193e44e2620dcc908c",
+  "prompts": {},
+  "sessions": {
+    "s_7b6389185c269b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a017e8-3fa0-7c21-b84e-3e6ce3677f9b",
+        "model": "unknown"
+      },
+      "human_author": "Burni3 <120373264+Burni3@users.noreply.github.com>"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
