@@ -1,0 +1,23 @@
+environment/agents/matraix/agents/installed/browser_use_runner.py
+  s_7b6389185c269b::t_cd24f5bb41a39a 17,58-82,373-375
+tests/unit/agents/test_web_live_trajectory_flush.py
+  s_7b6389185c269b::t_07fe94fbead852 74-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.5",
+  "base_commit_sha": "af0b7b3b40ed636694254bab150b3c6ba7468e2b",
+  "prompts": {},
+  "sessions": {
+    "s_7b6389185c269b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a017e8-3fa0-7c21-b84e-3e6ce3677f9b",
+        "model": "unknown"
+      },
+      "human_author": "Burni3 <120373264+Burni3@users.noreply.github.com>"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
